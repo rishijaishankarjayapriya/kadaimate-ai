@@ -1,0 +1,62 @@
+PASS  script 1 syntax
+PASS  script 2 syntax
+PASS  script 3 syntax
+PASS  script 4 syntax
+PASS  script 5 syntax
+PASS  script 6 syntax
+PASS  title present
+PASS  viewport fit cover
+PASS  lang attribute
+PASS  no duplicate ids — 116 ids
+PASS  splash failsafe hide
+PASS  bottom nav
+PASS  home dashboard first
+PASS  module: WhatsApp Order
+PASS  module: Counter Bill
+PASS  module: Udhaar
+PASS  module: AI Brain
+PASS  module: Stock
+PASS  module: Sales
+PASS  module: Delivery
+PASS  module: Pro Tools
+PASS  module: POS
+PASS  module: GST
+PASS  module: barcode
+PASS  module: Tally
+PASS  bill total big/clear marker
+PASS  checkout totals on buttons
+PASS  demo unlimited label
+PASS  owner approval / license
+PASS  privacy link in app
+PASS  privacy page exists
+PASS  no fake payment claim
+PASS  honest demo labels
+PASS  aria labels present — 17
+PASS  localStorage persistence
+PASS  reset demo data
+PASS  manifest name/short_name
+PASS  manifest standalone
+PASS  manifest icon icon-192.png
+PASS  manifest icon icon-512.png
+PASS  manifest icon icon-maskable-512.png
+PASS  permission INTERNET
+PASS  permission RECORD_AUDIO
+PASS  permission CAMERA
+PASS  permission ACCESS_COARSE_LOCATION
+PASS  no fine location / contacts / sms
+PASS  allowBackup false
+PASS  cleartext off
+PASS  applicationId
+PASS  signing fail-fast
+PASS  no billing dep (no fake IAP)
+PASS  targetSdk 36
+PASS  MainActivity clean
+PASS  icon 512x512
+PASS  feature 1024x500
+PASS  screenshot 1 1080x1920
+PASS  screenshot 2 1080x1920
+PASS  screenshot 3 1080x1920
+PASS  screenshot 4 1080x1920
+PASS  app size sane (<2MB html) — 175350 bytes
+
+60 pass, 0 fail

@@ -1,0 +1,11 @@
+{
+	"android": {
+		"allowMixedContent": false
+	},
+	"appId": "com.rishijaishankarjayapriya.kadaimate",
+	"appName": "KadaiMate AI",
+	"server": {
+		"androidScheme": "https"
+	},
+	"webDir": "www"
+}
