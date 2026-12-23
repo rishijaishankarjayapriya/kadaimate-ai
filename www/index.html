@@ -267,12 +267,12 @@ input,select,textarea{background:#fff;color:var(--ink)}
 body{background:#eef4ee}
 .wrap{max-width:1180px;padding:16px 16px 120px}
 .top-in{max-width:1180px}
-#splash{position:fixed;inset:0;z-index:300;animation:splashOut .35s ease .6s forwards;background:linear-gradient(160deg,#063d28,#0b7a4b 60%,#d99a2b 150%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s,visibility .45s}
+#splash{position:fixed;inset:0;z-index:300;animation:splashOut .4s ease 1.5s forwards;background:linear-gradient(160deg,#063d28,#0b7a4b 60%,#d99a2b 150%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s,visibility .45s}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 #splash .slogo{width:96px;height:96px;margin:auto;border-radius:28px;background:#ffffff22;border:2px solid #ffd98a;display:grid;place-items:center;font-size:52px;animation:floaty 1.6s ease-in-out infinite}
 #splash h1{margin:18px 0 6px;font-size:2.4rem;letter-spacing:-.03em}#splash p{color:#dff3e4;margin:0}
-#splash .bar{width:150px;height:6px;background:#ffffff33;border-radius:99px;margin:24px auto 0;overflow:hidden}#splash .bar i{display:block;height:100%;width:40%;background:#ffd98a;border-radius:99px;animation:sload .5s ease forwards}
+#splash .bar{width:150px;height:6px;background:#ffffff33;border-radius:99px;margin:24px auto 0;overflow:hidden}#splash .bar i{display:block;height:100%;width:40%;background:#ffd98a;border-radius:99px;animation:sload 1.35s ease forwards}
 @keyframes sload{to{width:100%}}
 .app-home{margin-bottom:16px}
 .greet{background:linear-gradient(135deg,#063d28,#0b7a4b 65%,#18b85c);color:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow)}
@@ -451,7 +451,7 @@ try{
 
 <main class="wrap">
 
-<div id="splash" aria-hidden="true"><div><div class="slogo">🛒</div><h1>KadaiMate AI</h1><p>Unga kadai, ippo smart kadai.</p><div class="bar"><i></i></div></div></div><script>setTimeout(function(){var x=document.getElementById("splash");if(x)x.classList.add("hide")},450);</script>
+<div id="splash" aria-hidden="true"><div><img class="slogo" src="icon.svg" alt="KadaiMate AI logo" style="object-fit:cover"><h1>KadaiMate AI</h1><p>Unga kadai, ippo smart kadai.</p><div class="bar"><i></i></div></div></div><script>setTimeout(function(){var x=document.getElementById("splash");if(x)x.classList.add("hide")},1500);</script>
 <section class="app-home" id="appHome">
  <div class="greet"><small>Vanakkam 👋 · KadaiMate App</small><h1>Innaiki unga kadaikku enna venum?</h1><p>Order, bill, udhaar, stock, profit — customer thevai first, ellame clear-aa inga irukku.</p></div>
  <div id="ownShopCard" style="background:#fff8ea;border:2px solid #e8a33d;border-radius:18px;padding:16px;margin:14px 0;color:#3a2a05">
@@ -2042,7 +2042,7 @@ function installPWA(){
   else toast("Play Store-la KadaiMate install pannunga");
 }
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js?v=auth15").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=auth16").catch(()=>{});
 }
 
 
@@ -2420,7 +2420,7 @@ if(!M().onboarded)setTimeout(openOnboarding,1200); /* first-use wizard, no login
  const _hash=(location.hash||"").replace("#","");
  if(["access","pricing","download","faq","features","tour"].includes(_hash)){go("landing");setTimeout(()=>document.getElementById(_hash)?.scrollIntoView({behavior:"smooth"}),80)}
  else if(labels[_hash]&&_hash!=="landing")go(_hash);
- setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),500);
+ setTimeout(()=>document.querySelector("#splash")?.classList.add("hide"),1500);
 })();
 </script>
 <script>
@@ -2681,8 +2681,9 @@ function storedSession(){try{var r=JSON.parse(localStorage.getItem("tcs_rest_ses
    var sess=v&&(v.access_token?v:(v.currentSession||null));
    if(sess&&sess.access_token&&sess.user)return sess;}catch(e){}}}
  return null;}
+var AUTH_REDIRECT="https://rishijaishankarjayapriya.github.io/tech-career-studio/kadaimate/";
 function googleUrl(){return SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+
- encodeURIComponent(location.href.split("#")[0]);}
+ encodeURIComponent(AUTH_REDIRECT);}
 window.__tcsGoogleUrl=googleUrl;
 function profileKey(){return SLUG+"-profile";}
 function localProfile(){try{return JSON.parse(localStorage.getItem("tcs_profile_"+SLUG)||"null");}catch(e){return null;}}
@@ -2797,7 +2798,7 @@ document.getElementById("tcs-google").onclick=function(){
  say("Opening Google…",1);
  ensureAuth().then(function(){var c=client();
   if(!c){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();return;}
-  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}})
+  c.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT}})
   .then(function(r){if(r.error){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();}})
   .catch(function(){window.__tcsGoogleRedirect=googleUrl();location.href=googleUrl();});});};
 document.getElementById("tcs-send-otp").onclick=function(){
@@ -2987,5 +2988,58 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 <!--/tcs-drawer-nav-->
+<!--tcs-login-visible-->
+<script id="tcs-login-visible-js">
+(function(){
+var KEY="tcs_login_seen_"+location.pathname;
+try{if(sessionStorage.getItem(KEY))return;}catch(e){}
+function email(){
+ var em=document.getElementById("tcs-pm-email");
+ if(em&&em.textContent.trim())return em.textContent.trim();
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^tcs_profile_/.test(k)){var p=JSON.parse(localStorage.getItem(k)||"null");if(p&&p.email)return p.email;}
+  if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||"null");
+   var s=v&&(v.access_token?v:(v.currentSession||null));if(s&&s.user&&s.user.email)return s.user.email;}}}catch(e){}
+ return "";}
+function show(){
+ var gate=document.getElementById("tcs-auth-gate");
+ var name="this app";
+ if(gate){var h=gate.querySelector("h1");if(h&&h.textContent.trim())name=h.textContent.trim();}
+ var ov=document.createElement("div");ov.id="tcs-login-visible";
+ ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Login");
+ ov.style.cssText="position:fixed;inset:0;z-index:2147483100;background:linear-gradient(160deg,#0b1220 0%,#111827 60%,#1f2937 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
+ var em=email();
+ ov.innerHTML='<div style="background:#fff;color:#111827;border-radius:20px;padding:26px 22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center">'
+ +'<div style="font-size:40px;line-height:1">🔐</div>'
+ +'<h1 style="font-size:1.45rem;margin:12px 0 6px"></h1>'
+ +'<p style="color:#4b5563;margin:0 0 4px">Login to continue.</p>'
+ +(em?'<p style="color:#111827;font-weight:700;margin:0 0 18px;overflow-wrap:anywhere"></p>':'<p style="margin:0 0 18px"></p>')
+ +'<button type="button" id="tcs-lv-continue" style="display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:14px"></button>'
+ +'<button type="button" id="tcs-lv-switch" style="display:block;width:100%;min-height:48px;border:0;background:transparent;color:#4f46e5;font-weight:700;font-size:.95rem;cursor:pointer;padding:12px 8px 2px">Use a different account</button>'
+ +'<div style="color:#9ca3af;font-size:.78rem;margin-top:14px">© 2026 Tech Career Studio. Product of Tech Career Studio.</div></div>';
+ ov.querySelector("h1").textContent=name;
+ if(em)ov.querySelectorAll("p")[1].textContent="Logged in as "+em;
+ ov.querySelector("#tcs-lv-continue").textContent="Continue to "+name;
+ document.body.appendChild(ov);
+ document.getElementById("tcs-lv-continue").onclick=function(){
+  try{sessionStorage.setItem(KEY,"1");}catch(e){}ov.remove();};
+ document.getElementById("tcs-lv-switch").onclick=function(){
+  try{sessionStorage.removeItem(KEY);}catch(e){}
+  if(window.tcsAuthLogout){window.tcsAuthLogout();return;}
+  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+   if(/^sb-/.test(k)||/^tcs_rest_session_/.test(k)||/^tcs_profile_/.test(k))localStorage.removeItem(k);}}catch(e){}
+  location.reload();};}
+var tries=0;
+function check(){
+ tries++;
+ var gate=document.getElementById("tcs-auth-gate");
+ var btn=document.getElementById("tcs-profile-btn");
+ if(btn&&!btn.hidden&&(!gate||gate.hidden)){show();return;}
+ if(gate&&!gate.hidden&&tries>10){try{sessionStorage.setItem(KEY,"1");}catch(e){}return;}
+ if(tries<60)setTimeout(check,500);}
+setTimeout(check,1800);
+})();
+</script>
+<!--/tcs-login-visible-->
 <a href="privacy.html" style="position:fixed;left:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;font-size:11px;color:#0b4d34;background:rgba(255,248,231,.92);padding:4px 8px;border-radius:999px;text-decoration:none">Privacy</a><script>if(window.Capacitor&&navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()))}</script></body>
 </html>
