@@ -29,7 +29,10 @@ check('no fake payment claim',!/payment successful|money received/i.test(html));
 check('honest demo labels',/demo data|Demo/i.test(html));
 check('aria labels present',(html.match(/aria-label/g)||[]).length>=10,`${(html.match(/aria-label/g)||[]).length}`);
 check('localStorage persistence',/localStorage/.test(html));
-check('reset demo data',/Reset demo/.test(html));
+// Demo/sample data removed (Rishi: never demo) — app starts empty, user adds own data.
+check('no reset demo data',!/Reset demo/.test(html));
+check('empty default state',/function emptyState\(\)/.test(html)&&/products:\[\],customers:\[\],orders:\[\],udhaar:\[\]/.test(html));
+check('sample purge on load',/TCS-SAMPLE-PURGE-V2/.test(html)&&/tcs_sample_purge_v2/.test(html));
 // manifest + icons
 const man=JSON.parse(readFileSync(join(root,'www/manifest.webmanifest'),'utf8'));
 check('manifest name/short_name',!!man.name&&!!man.short_name);

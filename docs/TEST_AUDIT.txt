@@ -4,10 +4,16 @@ PASS  script 3 syntax
 PASS  script 4 syntax
 PASS  script 5 syntax
 PASS  script 6 syntax
+PASS  script 7 syntax
+PASS  script 8 syntax
+PASS  script 9 syntax
+PASS  script 10 syntax
+PASS  script 11 syntax
+PASS  script 12 syntax
 PASS  title present
 PASS  viewport fit cover
 PASS  lang attribute
-PASS  no duplicate ids — 116 ids
+PASS  no duplicate ids — 176 ids
 PASS  splash failsafe hide
 PASS  bottom nav
 PASS  home dashboard first
@@ -31,9 +37,11 @@ PASS  privacy link in app
 PASS  privacy page exists
 PASS  no fake payment claim
 PASS  honest demo labels
-PASS  aria labels present — 17
+PASS  aria labels present — 29
 PASS  localStorage persistence
-PASS  reset demo data
+PASS  no reset demo data
+PASS  empty default state
+PASS  sample purge on load
 PASS  manifest name/short_name
 PASS  manifest standalone
 PASS  manifest icon icon-192.png
@@ -57,6 +65,6 @@ PASS  screenshot 1 1080x1920
 PASS  screenshot 2 1080x1920
 PASS  screenshot 3 1080x1920
 PASS  screenshot 4 1080x1920
-PASS  app size sane (<2MB html) — 175350 bytes
+PASS  app size sane (<2MB html) — 258498 bytes
 
-60 pass, 0 fail
+68 pass, 0 fail
