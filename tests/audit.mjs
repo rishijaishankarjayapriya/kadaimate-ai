@@ -16,7 +16,7 @@ const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
 check('no duplicate ids',new Set(ids).size===ids.length,`${ids.length} ids`);
 check('splash failsafe hide',/splash/.test(html)&&/hide/.test(html));
 check('bottom nav',/bottomNav/.test(html));
-check('home dashboard first',/Innaiki unga kadaikku enna venum/.test(html));
+check('home dashboard first',/What does your shop need today\?/.test(html)); // pure-English heading (Tanglish removed per Rishi rule)
 for(const m of ['WhatsApp Order','Counter Bill','Udhaar','AI Brain','Stock','Sales','Delivery','Pro Tools','POS','GST','barcode','Tally'])
   check(`module: ${m}`,html.toLowerCase().includes(m.toLowerCase()));
 check('bill total big/clear marker',/Bill total/.test(html)&&/Cart total/.test(html));
